@@ -16,7 +16,7 @@
 @font-face{font-family:'GmarketSans';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff') format('woff');font-weight:500}
 @font-face{font-family:'GmarketSans';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff') format('woff');font-weight:700}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:'GmarketSans',-apple-system,sans-serif;background:radial-gradient(120% 70% at 50% 0%,#0d5138 0%,#073b2c 55%,#04231a 100%);background-color:#073b2c;color:#111;font-weight:500;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px clamp(32px,13vw,80px) calc(24px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
+body{font-family:'GmarketSans',-apple-system,sans-serif;background:radial-gradient(120% 70% at 50% 0%,#0d5138 0%,#073b2c 55%,#04231a 100%);background-color:#073b2c;color:#111;font-weight:500;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px 20px calc(24px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;filter:drop-shadow(0 1px 1px rgba(7,59,44,.4));background-image:radial-gradient(circle at 24px 36px,rgba(255,255,255,.95) 0 2.4px,transparent 3.4px),radial-gradient(circle at 96px 120px,rgba(255,255,255,.6) 0 1.6px,transparent 2.6px),radial-gradient(circle at 168px 58px,rgba(255,255,255,.85) 0 2px,transparent 3px),radial-gradient(circle at 222px 168px,rgba(255,255,255,.55) 0 1.5px,transparent 2.5px),radial-gradient(circle at 58px 208px,rgba(255,255,255,.8) 0 2.2px,transparent 3.2px),radial-gradient(circle at 140px 238px,rgba(255,255,255,.5) 0 1.4px,transparent 2.4px),radial-gradient(circle at 246px 22px,rgba(255,255,255,.7) 0 1.8px,transparent 2.8px),radial-gradient(circle at 198px 108px,rgba(255,240,200,.75) 0 1.6px,transparent 2.6px);background-size:260px 260px;animation:snowfall 13s linear infinite}
 @keyframes snowfall{to{background-position:35px 260px}}
 @media (prefers-reduced-motion:reduce){body::before{animation:none}}
@@ -110,7 +110,7 @@ footer{padding:min(10px,2.3vw) 0 2px;font-size:min(12px,2.8vw)}
 }
 /* 스마트폰 데스크톱 사이트 모드(넓은 레이아웃 폭+터치)에서도 화면 폭에 꽉 차게 확대 */
 @media (pointer:coarse) and (min-width:600px){
-.wrap{zoom:2.28;zoom:calc((100vw - 160px)/430px)}
+.wrap{zoom:2.28;zoom:calc((100vw - 40px)/430px)}
 .toast,.overlay{zoom:2.28;zoom:calc(100vw/430px)}
 }
 </style>
