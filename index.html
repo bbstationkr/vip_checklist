@@ -16,13 +16,15 @@
 @font-face{font-family:'GmarketSans';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff') format('woff');font-weight:500}
 @font-face{font-family:'GmarketSans';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff') format('woff');font-weight:700}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:'GmarketSans',-apple-system,sans-serif;background:radial-gradient(120% 70% at 50% 0%,#0d5138 0%,#073b2c 55%,#04231a 100%);background-color:#073b2c;color:#111;font-weight:500;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;min-height:100dvh}
+body{font-family:'GmarketSans',-apple-system,sans-serif;background:radial-gradient(120% 70% at 50% 0%,#0d5138 0%,#073b2c 55%,#04231a 100%);background-color:#073b2c;color:#111;font-weight:500;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px clamp(32px,13vw,80px) calc(24px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;filter:drop-shadow(0 1px 1px rgba(7,59,44,.4));background-image:radial-gradient(circle at 24px 36px,rgba(255,255,255,.95) 0 2.4px,transparent 3.4px),radial-gradient(circle at 96px 120px,rgba(255,255,255,.6) 0 1.6px,transparent 2.6px),radial-gradient(circle at 168px 58px,rgba(255,255,255,.85) 0 2px,transparent 3px),radial-gradient(circle at 222px 168px,rgba(255,255,255,.55) 0 1.5px,transparent 2.5px),radial-gradient(circle at 58px 208px,rgba(255,255,255,.8) 0 2.2px,transparent 3.2px),radial-gradient(circle at 140px 238px,rgba(255,255,255,.5) 0 1.4px,transparent 2.4px),radial-gradient(circle at 246px 22px,rgba(255,255,255,.7) 0 1.8px,transparent 2.8px),radial-gradient(circle at 198px 108px,rgba(255,240,200,.75) 0 1.6px,transparent 2.6px);background-size:260px 260px;animation:snowfall 13s linear infinite}
 @keyframes snowfall{to{background-position:35px 260px}}
 @media (prefers-reduced-motion:reduce){body::before{animation:none}}
-/* 좌우 여백을 줄여 넓게 쓰고, 세로 간격을 압축해 한 화면에 들어오게 한다.
-   캐릭터에 모자를 씌워 이미지가 길어져도 max-height가 높이를 잡아준다. */
-.wrap{position:relative;z-index:1;max-width:430px;margin:0 auto;padding:6px 6px calc(14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
+/* 페이지 컨테이너 양옆 패딩은 body에서 최대 80px까지 확보하고, 좁은 화면에서는
+   화면 폭에 비례해 줄어든다(clamp). 컨테이너는 그 안에서 최대 430px, 세로 중앙 정렬.
+   카드 아래 여백과 캐릭터 높이는 컨테이너 폭 비율(cqw)로 잡아 폭이 줄어도
+   흰 경계와 캐릭터(턱·손) 겹침 비율이 그대로 유지된다. */
+.wrap{position:relative;z-index:1;width:100%;max-width:430px;margin:0 auto;padding:6px 0 14px;container-type:inline-size}
 header{display:flex;align-items:stretch;gap:6px;position:relative;padding-top:16px}
 .header-crown{position:absolute;left:14px;top:0;width:26px;height:20px;object-fit:contain}
 .titlebox{flex:1;min-width:0;background:linear-gradient(135deg,#8f1d22,#671116);box-shadow:inset 0 0 0 2px rgba(255,214,90,.5),0 8px 22px rgba(0,0,0,.28);color:#fff;border-radius:20px;padding:5px 8px 6px 12px;display:flex;align-items:center;gap:5px;min-height:54px}
@@ -31,8 +33,8 @@ header{display:flex;align-items:stretch;gap:6px;position:relative;padding-top:16
 .iconbtn{background:none;border:0;cursor:pointer;padding:2px;line-height:0}
 .iconbtn img{width:34px;height:28px;object-fit:contain;display:block}
 .logo{width:82px;max-width:24vw;height:54px;flex:0 1 auto;object-fit:contain;object-position:right center}
-.card{background:#fffaf0;box-shadow:0 14px 34px rgba(0,0,0,.3);border-radius:20px;padding:10px 8px 86px;margin-top:6px}
-.wrap.day21 .card{padding-bottom:101px}
+.card{background:#fffaf0;box-shadow:0 14px 34px rgba(0,0,0,.3);border-radius:20px;padding:10px 8px 20cqw;margin-top:6px}
+.wrap.day21 .card{padding-bottom:23.5cqw}
 .progress{display:flex;justify-content:space-between;align-items:center;font-size:14.5px;letter-spacing:-.4px}
 .progress .gray{color:#999}
 .progress b{font-weight:700}
@@ -45,7 +47,7 @@ header{display:flex;align-items:stretch;gap:6px;position:relative;padding-top:16
 .item{display:flex;align-items:center;gap:5px;margin-bottom:4px}
 .check{flex:0 0 auto;width:22px;height:19px;border:0;background:none;cursor:pointer;padding:0}
 .check img{width:100%;height:100%;object-fit:contain;display:block}
-.pill{flex:1;min-width:0;display:flex;align-items:center;gap:5px;background:#edf4ec;border-radius:17px;padding:4px 6px 4px 10px;min-height:34px}
+.pill{flex:1;min-width:0;display:flex;align-items:center;gap:5px;background:#edf4ec;border-radius:17px;padding:4px 6px 4px 10px;min-height:34px;cursor:pointer}
 .item.done .pill{background:#fff0bd}
 .item.done .txt{color:#555}
 .item .txt{flex:1;min-width:0;font-size:13px;line-height:1.25;white-space:pre-line;word-break:keep-all;letter-spacing:-.3px}
@@ -59,8 +61,8 @@ header{display:flex;align-items:stretch;gap:6px;position:relative;padding-top:16
 /* 흰 카드 아래 경계가 캐릭터 손 위쪽·턱 바로 아래에 오도록 겹친다.
    카드 패딩과 캐릭터 겹침을 같은 만큼 줄이면 캐릭터와 멘트 위치는 그대로 두고
    흰 경계만 위로 올라가 손이 경계 아래에 걸친다. */
-.chars{display:block;width:90%;max-height:94px;object-fit:contain;margin:-16.8% auto -2px;position:relative;z-index:2}
-.chars.day21{width:98%;max-height:132px;margin-top:-26.5%}
+.chars{display:block;width:90%;max-height:21.9cqw;object-fit:contain;margin:-16.8% auto -2px;position:relative;z-index:2}
+.chars.day21{width:98%;max-height:30.7cqw;margin-top:-26.5%}
 footer{color:#fff3c4;text-align:center;padding:10px 0 2px;font-size:12px}
 footer b{font-weight:700}
 .toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(20px);background:#7f1d1d;color:#fff;padding:11px 18px;border-radius:99px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:70;white-space:nowrap}
@@ -79,7 +81,6 @@ footer b{font-weight:700}
 #saveOverlay .row .ghost{background:#fff;color:#111}
 /* 일반 모바일: 430px 디자인 폭 기준으로 화면 폭에 비례해 축소(한 화면에 들어가게) */
 @media (max-width:430px){
-.wrap{padding:6px min(6px,1.5vw) calc(14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
 header{gap:5px;padding-top:min(16px,3.7vw)}
 .header-crown{left:12px;width:min(26px,6vw);height:min(20px,4.7vw)}
 .titlebox{border-radius:18px;padding:5px 7px 6px 11px;min-height:min(54px,12.6vw)}
@@ -87,10 +88,10 @@ header{gap:5px;padding-top:min(16px,3.7vw)}
 .date{font-size:min(13.5px,3.15vw)}
 .iconbtn img{width:min(34px,7.9vw);height:min(28px,6.5vw)}
 .logo{width:min(82px,19vw);height:min(54px,12.6vw)}
-.card{border-radius:18px;padding:9px min(8px,2vw) min(86px,20vw);margin-top:6px}
+.card{border-radius:18px;padding:9px min(8px,2vw) 20cqw;margin-top:6px}
 /* 모바일: 흰 카드 아래 경계가 캐릭터 손 위쪽·턱 바로 아래에 오고 손은 경계 아래
    초록 배경에 걸치도록, 데스크톱과 같은 비율을 유지한다. */
-.wrap.day21 .card{padding-bottom:min(101px,23.5vw)}
+.wrap.day21 .card{padding-bottom:23.5cqw}
 .progress{font-size:min(14.5px,3.4vw)}
 .progress .right{gap:7px;font-size:min(13.5px,3.15vw)}
 .progress button{font-size:min(12px,2.8vw)}
@@ -104,13 +105,12 @@ header{gap:5px;padding-top:min(16px,3.7vw)}
 .btns a{height:min(22px,5.1vw);padding:0 7px;font-size:min(11px,2.6vw)}
 .garland{margin-top:min(8px,1.9vw)}
 .ment{font-size:min(12.5px,2.9vw);margin-top:min(10px,2.3vw)}
-.chars{max-height:min(94px,21.9vw)}
-.chars.day21{max-height:min(132px,30.7vw);margin-top:-26.5%}
+.chars.day21{margin-top:-26.5%}
 footer{padding:min(10px,2.3vw) 0 2px;font-size:min(12px,2.8vw)}
 }
 /* 스마트폰 데스크톱 사이트 모드(넓은 레이아웃 폭+터치)에서도 화면 폭에 꽉 차게 확대 */
 @media (pointer:coarse) and (min-width:600px){
-.wrap{zoom:2.28;zoom:calc(100vw/430px)}
+.wrap{zoom:2.28;zoom:calc((100vw - 160px)/430px)}
 .toast,.overlay{zoom:2.28;zoom:calc(100vw/430px)}
 }
 </style>
@@ -227,11 +227,17 @@ function render(){
    if(isDone)done++;
    const div=document.createElement('div'); div.className='item'+(isDone?' done':'');
    const icon=CHECK_ICONS[i%CHECK_ICONS.length];
-   div.innerHTML='<button class="check" aria-label="체크"><img src="'+CHECK_ICON_DATA[icon+(isDone?'':'-off')]+'" alt=""></button><div class="pill"><div class="txt"></div><div class="btns'+(it.col?' col':'')+'"></div></div>';
+   div.innerHTML='<button class="check" aria-label="체크" aria-pressed="'+isDone+'"><img src="'+CHECK_ICON_DATA[icon+(isDone?'':'-off')]+'" alt=""></button><div class="pill"><div class="txt"></div><div class="btns'+(it.col?' col':'')+'"></div></div>';
    div.querySelector('.txt').textContent=it.t;
-   div.querySelector('.check').onclick=()=>{
+   const toggleCheck=()=>{
      st.c=!st.c;
      storeSet(key,JSON.stringify(state)); render();
+   };
+   div.querySelector('.check').onclick=toggleCheck;
+   // 텍스트 카드(.pill)를 눌러도 체크가 토글된다. 단, 안의 링크 버튼을 누른 경우는 제외.
+   div.querySelector('.pill').onclick=e=>{
+     if(e.target.closest('.btns a'))return;
+     toggleCheck();
    };
    const btns=div.querySelector('.btns');
    it.b.forEach(([label,url,copy],j)=>{
@@ -335,7 +341,8 @@ function fitPage(){
  if(window.innerWidth>600)return;
  const w=document.querySelector('.wrap');
  w.style.zoom='';
- const h=w.offsetHeight,avail=window.innerHeight;
+ const cs=getComputedStyle(document.body);
+ const h=w.offsetHeight,avail=window.innerHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
  if(h>avail)w.style.zoom=Math.max(.8,avail/h);
 }
 let fitTimer=null;
