@@ -280,7 +280,7 @@ function render(){
        if(isMobile)fallbackUrl=url;
      }else if(url&&/(^|\.)genie\.co\.kr$/.test(new URL(url).hostname)){
        topLink=false; // 지니: _blank, 폴백 없음
-     }else if(url&&((/(^|\.)(oshireq\.com|melon\.com)$/.test(new URL(url).hostname))||/^https:\/\/(docs\.google\.com|kko\.to)\//.test(url))){
+     }else if(url&&((/(^|\.)(oshireq\.com|melon\.com)$/.test(new URL(url).hostname))||/^https:\/\/(docs\.google\.com|kko\.to|open\.kakao\.com)\//.test(url))){
        topLink=true;
      }
      if(url){
