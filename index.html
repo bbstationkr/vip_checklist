@@ -189,8 +189,9 @@ const TUE=[
  {t:"뮤빗앱 플리 재생하고 무료재화 적립하기\n(영상15개->최대45하트비트)",col:1,b:[["빅뱅플리","https://mubeat.applink.info/UTXB4z74LZ"],["지디플리","https://mubeat.applink.info/60HZzKrPQr"]]},
  {t:"스테이션헤드 VIPS 채널에서 스밍",b:[["바로가기","https://stationhead.com/c/vips"]]}
 ];
-const LISTS={"2026-12-19":SAT,"2026-12-20":SUN,"2026-12-21":MON,"2026-12-22":TUE};
-const MENTS={"2026-12-19":"주말에도 숨스! 열스!","2026-12-20":"MRL 라디오 선곡신청 꼭 함께해요!","2026-12-21":"Merry Christmas, VIP!","2026-12-22":"Merry Christmas, VIP!"};
+const WED=TUE.map((it,i)=> i===1 ? {...it,t:"멜론 빅뱅 레코드 공유하기(~1/8)"} : it);
+const LISTS={"2026-12-19":SAT,"2026-12-20":SUN,"2026-12-21":MON,"2026-12-22":TUE,"2026-12-23":WED};
+const MENTS={"2026-12-19":"주말에도 숨스! 열스!","2026-12-20":"MRL 라디오 선곡신청 꼭 함께해요!","2026-12-21":"Merry Christmas, VIP!","2026-12-22":"Merry Christmas, VIP!","2026-12-23":"Merry Christmas, VIP!"};
 function kst(){return new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Seoul'}))}
 function fmt(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 let today=kst(), preview=false;
