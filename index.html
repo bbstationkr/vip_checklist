@@ -279,10 +279,12 @@ function render(){
        topLink=true;
        if(isMobile)fallbackUrl=url;
      }else if(url&&/^https:\/\/stationhead\.com\//.test(url)){
-       // 채널 주소(/c/...)만 앱 스킴으로 연다. 방 주소(/bbstationkr)를 스킴으로 바꾸면
-       // 앱이 방을 못 찾아 홈으로 떨어지므로 https 주소 그대로 열어 앱/웹이 방으로 가게 한다.
+       // 채널 주소(/c/...)는 앱 스킴으로 연다. 자체방송 방은 앱이 알아듣는
+       // /@계정명 주소로 열어야 앱에서 방으로 간다(스킴으로 바꾸면 홈으로 떨어짐).
+       // 앱이 없으면 웹 방송 페이지로 넘어간다.
        const isChannel=/^https:\/\/stationhead\.com\/c\//.test(url);
-       href=(isMobile&&isChannel)?'stationhead://'+url.replace('https://stationhead.com/',''):url;
+       href=!isMobile?url:isChannel?'stationhead://'+url.replace('https://stationhead.com/','')
+         :url.replace('https://stationhead.com/','https://stationhead.com/@');
        topLink=true;
        if(isMobile&&isChannel)fallbackUrl=url;
      }else if(url&&/(^|\.)genie\.co\.kr$/.test(new URL(url).hostname)){
