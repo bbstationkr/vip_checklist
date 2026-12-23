@@ -376,14 +376,15 @@ function drawSaveCanvas(){
  const wr=wrap.getBoundingClientRect(), fr=footer.getBoundingClientRect();
  const bbox={left:wr.left,top:wr.top,width:wr.width,height:fr.bottom-wr.top};
  const c=document.createElement('canvas');c.width=1080;c.height=1440;const x=c.getContext('2d');
- // 정확히 1080x1440. 가로/세로에 같은 배율 하나만 써서 화면 비율 그대로 저장한다.
- // 배율을 따로 잡으면 글자 간격과 버튼이 옆으로 늘어나 보이므로, 남는 공간은
- // 가운데 정렬해 배경으로 채운다(양옆 여백이 이전보다 넓어진다).
- const marginX=24, marginY=28;
- const sc=Math.min((1080-marginX*2)/bbox.width,(1440-marginY*2)/bbox.height);
- const ox=(1080-bbox.width*sc)/2, oy=(1440-bbox.height*sc)/2;
- const X=r=>ox+(r.left-bbox.left)*sc, Y=r=>oy+(r.top-bbox.top)*sc;
- const W=r=>r.width*sc, H=r=>r.height*sc;
+ // 정확히 1080x1440. 글자·버튼·아이콘 크기는 세로 기준 배율(sc) 하나로만 키우고,
+ // 카드와 항목 상자의 가로 위치·폭만 넓은 배율(scX)로 배치해 양옆 여백을 줄인다.
+ // 즉 늘리는 것은 항목을 쓰는 공간뿐이고 글자와 버튼 자체는 늘어나지 않는다.
+ const marginX=45, marginY=28;
+ const sc=(1440-marginY*2)/bbox.height;
+ const scX=Math.max(sc,(1080-marginX*2)/bbox.width);
+ const ox=(1080-bbox.width*scX)/2, oy=(1440-bbox.height*sc)/2;
+ const X=r=>ox+(r.left-bbox.left)*scX, Y=r=>oy+(r.top-bbox.top)*sc;
+ const W=r=>r.width*scX, H=r=>r.height*sc;
  const rect=el=>el.getBoundingClientRect();
  function rr(r,radius,fill,stroke){
    x.beginPath();x.roundRect(X(r),Y(r),W(r),H(r),Math.min(radius*sc,H(r)/2,W(r)/2));
@@ -393,12 +394,12 @@ function drawSaveCanvas(){
  function img(el){
    const r=rect(el); if(!el.complete||!el.naturalWidth)return;
    const cs=getComputedStyle(el);
-   // 가랜드와 상단 버튼 아이콘은 가로/세로 배율이 달라 옆으로 늘어나 보이지 않게,
-   // 같은 배율(sc)로 키우고 원래 중심에 맞춘다.
-   const uniform=el.classList.contains('garland')||!!el.closest('.iconbtn');
-   const boxW=uniform?r.width*sc:W(r), boxH=uniform?r.height*sc:H(r);
+   // 이미지는 원래 비율을 유지한다. 가랜드는 넓어진 카드 폭에 맞춰 가로로 키우되
+   // 세로도 같은 비율로 키우고, 캐릭터는 중간 배율, 나머지는 sc 배율로 그린다.
+   const imgSc=el.classList.contains('garland')?scX:el.classList.contains('chars')?(sc+scX)/2:sc;
+   const boxW=r.width*imgSc, boxH=r.height*imgSc;
    const boxX=X(r)+(W(r)-boxW)/2, boxY=Y(r)+(H(r)-boxH)/2;
-   if(cs.objectFit==='contain'||uniform){
+   if(true){
      const k=Math.min(boxW/el.naturalWidth,boxH/el.naturalHeight);
      const w=el.naturalWidth*k,h=el.naturalHeight*k;
      const dx=cs.objectPosition.includes('right')?boxX+boxW-w:boxX+(boxW-w)/2;
@@ -455,7 +456,7 @@ function drawSaveCanvas(){
  const reset=document.getElementById('resetBtn'),rrr=rect(reset);
  text(reset,'체크 초기화','#999');
  x.strokeStyle='#999';x.lineWidth=Math.max(1,sc);x.beginPath();
- x.moveTo(X(rrr),Y(rrr)+H(rrr)-1);x.lineTo(X(rrr)+W(rrr),Y(rrr)+H(rrr)-1);x.stroke();
+ font(reset);const resetW=x.measureText('체크 초기화').width;x.moveTo(X(rrr),Y(rrr)+H(rrr)-1);x.lineTo(X(rrr)+resetW,Y(rrr)+H(rrr)-1);x.stroke();
  // bar
  rr(rect(document.querySelector('.bar')),99,'#eadfc8');
  const bf=document.getElementById('barFill');
@@ -466,20 +467,32 @@ function drawSaveCanvas(){
  // items
  document.querySelectorAll('.item').forEach(item=>{
    const done=item.classList.contains('done');
-   rr(rect(item.querySelector('.pill')),20,done?'#fff0bd':'#edf4ec');
+   const pillR=rect(item.querySelector('.pill'));
+   rr(pillR,20,done?'#fff0bd':'#edf4ec');
    // 체크 아이콘(체크 전 흰색/체크 후 원래 색)도 화면과 같은 그림으로
    img(item.querySelector('.check img'));
-   // item text (wrapped like screen)
+   // 버튼은 글자 폭+여백으로 크기를 정해 늘어나지 않게 하고, 넓어진 상자의 오른쪽에 붙인다.
+   const anchors=[...item.querySelectorAll('.btns a')];
+   const col=item.querySelector('.btns').classList.contains('col');
+   const metrics=anchors.map(a=>{font(a);return{a,w:x.measureText(a.textContent).width+14*sc,h:rect(a).height*sc}});
+   const gap=3*sc, rightEdge=X(pillR)+W(pillR)-6*sc;
+   const totalW=col?Math.max(...metrics.map(m=>m.w)):metrics.reduce((sum,m)=>sum+m.w,0)+gap*(metrics.length-1);
+   // item text: 넓어진 공간만큼 줄바꿈 폭도 넓힌다.
    const txtEl=item.querySelector('.txt'),tr=rect(txtEl),cs=font(txtEl);
    x.fillStyle=done?'#555':'#111';x.textAlign='left';x.textBaseline='middle';
-   const lines=wrapLines(txtEl.textContent,W(tr));
+   const lines=wrapLines(txtEl.textContent,Math.max(40,rightEdge-totalW-8*sc-X(tr)));
    const lh=parseFloat(cs.fontSize)*1.3*sc;
    lines.forEach((line,i)=>x.fillText(line,X(tr),Y(tr)+H(tr)/2+(i-(lines.length-1)/2)*lh));
-   // buttons
-   item.querySelectorAll('.btns a').forEach(a=>{
-     const visited=a.classList.contains('visited');
-     rr(rect(a),99,visited?'#ffe9a8':'#fff',visited?'#d9a441':'#ddd5c2');
-     text(a,a.textContent,'#111','center');
+   let cursor=rightEdge-totalW;
+   metrics.forEach(m=>{
+     const r=rect(m.a), visited=m.a.classList.contains('visited');
+     const bx=col?rightEdge-m.w:cursor;
+     x.beginPath();x.roundRect(bx,Y(r)+H(r)/2-m.h/2,m.w,m.h,m.h/2);
+     x.fillStyle=visited?'#ffe9a8':'#fff';x.fill();
+     x.strokeStyle=visited?'#d9a441':'#ddd5c2';x.lineWidth=Math.max(1,sc);x.stroke();
+     font(m.a);x.fillStyle='#111';x.textAlign='center';x.textBaseline='middle';
+     x.fillText(m.a.textContent,bx+m.w/2,Y(r)+H(r)/2);
+     cursor+=m.w+gap;
    });
  });
  img(document.querySelector('.garland'));
@@ -492,7 +505,7 @@ function drawSaveCanvas(){
  const bw=x.measureText(bold).width;
  x.font='500 '+(parseFloat(getComputedStyle(footer).fontSize)*sc)+'px GmarketSans,sans-serif';
  const rw=x.measureText(rest).width;
- let fx=ox+(fr2.left-bbox.left+fr2.width/2)*sc-(bw+rw)/2;
+ let fx=X(fr2)+W(fr2)/2-(bw+rw)/2;
  const fy=Y(fr2)+H(fr2)/2;x.textAlign='left';x.textBaseline='middle';x.fillStyle='#fff3c4';
  x.font='700 '+(parseFloat(getComputedStyle(footer).fontSize)*sc)+'px GmarketSans,sans-serif';
  x.fillText(bold,fx,fy);
