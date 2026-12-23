@@ -279,9 +279,12 @@ function render(){
        topLink=true;
        if(isMobile)fallbackUrl=url;
      }else if(url&&/^https:\/\/stationhead\.com\//.test(url)){
-       href=isMobile?'stationhead://'+url.replace('https://stationhead.com/',''):url;
+       // 채널 주소(/c/...)만 앱 스킴으로 연다. 방 주소(/bbstationkr)를 스킴으로 바꾸면
+       // 앱이 방을 못 찾아 홈으로 떨어지므로 https 주소 그대로 열어 앱/웹이 방으로 가게 한다.
+       const isChannel=/^https:\/\/stationhead\.com\/c\//.test(url);
+       href=(isMobile&&isChannel)?'stationhead://'+url.replace('https://stationhead.com/',''):url;
        topLink=true;
-       if(isMobile)fallbackUrl=url;
+       if(isMobile&&isChannel)fallbackUrl=url;
      }else if(url&&/(^|\.)genie\.co\.kr$/.test(new URL(url).hostname)){
        topLink=false; // 지니: _blank, 폴백 없음
      }else if(url&&((/(^|\.)(oshireq\.com|melon\.com)$/.test(new URL(url).hostname))||/^https:\/\/(docs\.google\.com|kko\.to|open\.kakao\.com)\//.test(url))){
