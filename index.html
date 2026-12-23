@@ -279,11 +279,12 @@ function render(){
        topLink=true;
        if(isMobile)fallbackUrl=url;
      }else if(url&&/^https:\/\/stationhead\.com\//.test(url)){
-       // 채널 주소(/c/...)는 앱 스킴으로 연다. 자체방송 방은 stationhead://@계정명
-       // 형태로 열어야 앱에서 방으로 간다(@ 없는 스킴은 홈으로, https /@계정명은
-       // 웹으로 떨어짐). 앱이 안 열리면 웹 방송 페이지로 폴백한다.
+       // 채널 주소(/c/...)는 앱 스킴으로 연다. 빅뱅스테이션 자체방송은 방송 페이지가
+       // 공식 공유 주소로 주는 앱 전용 주소로 열어야 앱 방으로 간다(계정명 스킴은
+       // 홈으로, https /@계정명은 웹으로 떨어짐). 앱이 안 열리면 웹으로 폴백한다.
        const isChannel=/^https:\/\/stationhead\.com\/c\//.test(url);
        href=!isMobile?url:isChannel?'stationhead://'+url.replace('https://stationhead.com/','')
+         :url==='https://stationhead.com/bbstationkr'?'stationhead://station/8075766'
          :'stationhead://@'+url.replace('https://stationhead.com/','');
        topLink=true;
        if(isMobile)fallbackUrl=isChannel?url:url.replace('https://stationhead.com/','https://stationhead.com/@');
