@@ -377,6 +377,12 @@ document.getElementById('dateEl').onclick=()=>{preview=!preview;render()};
 document.getElementById('resetBtn').onclick=()=>{storeRemove('vip-'+fmt(curDate()));render()};
 let saveUrl=null;
 function drawSaveCanvas(){
+ if(!CanvasRenderingContext2D.prototype.roundRect){
+   CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){
+     r=Math.min(r,w/2,h/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);
+     this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath();
+   };
+ }
  const wrap=document.querySelector('.wrap');
  const footer=document.querySelector('footer');
  const wr=wrap.getBoundingClientRect(), fr=footer.getBoundingClientRect();
@@ -528,11 +534,18 @@ function drawSaveCanvas(){
 }
 let saveFile=null;
 document.getElementById('camBtn').onclick=async()=>{
+ // 눌린 것을 바로 알 수 있게 저장 화면부터 띄우고, 이미지는 그다음에 채운다.
+ document.getElementById('saveHint').textContent='이미지를 만드는 중이에요…';
+ document.getElementById('saveOverlay').classList.add('show');
  // 폰트·이미지 대기가 길어지면 저장 화면이 늦게 떠서 안 눌린 것처럼 보인다. 짧게만 기다린다.
  const wait=p=>Promise.race([p,new Promise(r=>setTimeout(r,800))]);
  try{await wait(document.fonts.ready)}catch(e){}
  try{await wait(Promise.all([...document.querySelectorAll('.check img,.chars,.garland')].map(im=>im.complete?Promise.resolve():new Promise(r=>{im.onload=im.onerror=r}))))}catch(e){}
- const c=drawSaveCanvas();
+ let c;
+ try{c=drawSaveCanvas()}catch(err){
+   document.getElementById('saveHint').textContent='이미지를 만들지 못했어요. 닫고 다시 눌러주세요';
+   return;
+ }
  const d=curDate();
  const fname=String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'_vip_checklist.png';
  // 미리보기는 data URL로 둔다. blob URL은 아이폰에서 길게 눌러 저장 메뉴가 안 뜨는 경우가 있다.
