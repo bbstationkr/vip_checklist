@@ -543,7 +543,7 @@ document.getElementById('camBtn').onclick=async()=>{
  try{await wait(Promise.all([...document.querySelectorAll('.check img,.chars,.garland')].map(im=>im.complete?Promise.resolve():new Promise(r=>{im.onload=im.onerror=r}))))}catch(e){}
  let c;
  try{c=drawSaveCanvas()}catch(err){
-   document.getElementById('saveHint').textContent='이미지를 만들지 못했어요. 닫고 다시 눌러주세요';
+   document.getElementById('saveHint').textContent='이미지를 만들지 못했어요: '+(err&&err.message?err.message:err);
    return;
  }
  const d=curDate();
