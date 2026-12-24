@@ -401,7 +401,7 @@ function drawSaveCanvas(){
  function rr(r,radius,fill,stroke){
    x.beginPath();x.roundRect(X(r),Y(r),W(r),H(r),Math.min(radius*sc,H(r)/2,W(r)/2));
    if(fill){x.fillStyle=fill;x.fill()}
-   if(stroke){x.strokeStyle=stroke;x.lineWidth=Math.max(1,sc);x.stroke();x.fillStyle=x.strokeStyle;for(let k=0;k<6;k++){const a=Math.PI/3*k-Math.PI/2;x.beginPath();x.arc(px+pr*Math.cos(a),py+pr*Math.sin(a),pr*0.30,0,7);x.fill()}}
+   if(stroke){x.strokeStyle=stroke;x.lineWidth=Math.max(1,sc);x.stroke()}
  }
  function img(el){
    const r=rect(el); if(!el.complete||!el.naturalWidth)return;
