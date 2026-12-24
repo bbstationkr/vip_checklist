@@ -193,8 +193,9 @@ const TUE=[
  {t:"스테이션헤드 VIPS 채널에서 스밍",b:[["바로가기","https://stationhead.com/c/vips"]]}
 ];
 const WED=TUE.map((it,i)=> i===3 ? {...it,b:[["바로가기","http://www.genie.co.kr/BL0AT9"]]} : i===1 ? {...it,t:"멜론 빅뱅 레코드 공유하기(~1/8)"} : i===8 ? {...it,t:"스헤 💛빅뱅스테이션💛 자체채널에서 스밍\n(기존 DJ휴가로 인해 자체방송 ~1/2까지)",b:[["바로가기","https://stationhead.com/bbstationkr"]]} : it);
-const LISTS={"2026-12-19":SAT,"2026-12-20":SUN,"2026-12-21":MON,"2026-12-22":TUE,"2026-12-23":WED,"2026-12-24":WED};
-const MENTS={"2026-12-19":"주말에도 숨스! 열스!","2026-12-20":"MRL 라디오 선곡신청 꼭 함께해요!","2026-12-21":"Merry Christmas, VIP!","2026-12-22":"Merry Christmas, VIP!","2026-12-23":"Merry Christmas, VIP!","2026-12-24":"Merry Christmas, VIP!"};
+const FRI=WED.map((it,i)=> i===4 ? {...it,b:[["바로가기","https://u2l.ai/8ZObMu"]]} : it);
+const LISTS={"2026-12-19":SAT,"2026-12-20":SUN,"2026-12-21":MON,"2026-12-22":TUE,"2026-12-23":WED,"2026-12-24":WED,"2026-12-25":FRI};
+const MENTS={"2026-12-19":"주말에도 숨스! 열스!","2026-12-20":"MRL 라디오 선곡신청 꼭 함께해요!","2026-12-21":"Merry Christmas, VIP!","2026-12-22":"Merry Christmas, VIP!","2026-12-23":"Merry Christmas, VIP!","2026-12-24":"Merry Christmas, VIP!","2026-12-25":"Merry Christmas, VIP!"};
 function kst(){return new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Seoul'}))}
 function fmt(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 let today=kst(), preview=false;
