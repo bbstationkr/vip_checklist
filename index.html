@@ -526,22 +526,33 @@ function drawSaveCanvas(){
  x.shadowColor='transparent';x.shadowBlur=0;x.shadowOffsetY=0;
  return c;
 }
+let saveFile=null;
 document.getElementById('camBtn').onclick=async()=>{
- try{await document.fonts.ready}catch(e){}
- try{await Promise.all([...document.querySelectorAll('.check img,.chars,.garland')].map(im=>im.complete?Promise.resolve():new Promise(r=>{im.onload=im.onerror=r})))}catch(e){}
+ // 폰트·이미지 대기가 길어지면 저장 화면이 늦게 떠서 안 눌린 것처럼 보인다. 짧게만 기다린다.
+ const wait=p=>Promise.race([p,new Promise(r=>setTimeout(r,800))]);
+ try{await wait(document.fonts.ready)}catch(e){}
+ try{await wait(Promise.all([...document.querySelectorAll('.check img,.chars,.garland')].map(im=>im.complete?Promise.resolve():new Promise(r=>{im.onload=im.onerror=r}))))}catch(e){}
  const c=drawSaveCanvas();
+ const d=curDate();
+ const fname=String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'_vip_checklist.png';
+ // 미리보기는 data URL로 둔다. blob URL은 아이폰에서 길게 눌러 저장 메뉴가 안 뜨는 경우가 있다.
+ document.getElementById('saveImg').src=c.toDataURL('image/png');
  c.toBlob(blob=>{
    if(saveUrl)URL.revokeObjectURL(saveUrl);
    saveUrl=URL.createObjectURL(blob);
-   document.getElementById('saveImg').src=saveUrl;
-   const d=curDate();
-   const fname=String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'_vip_checklist.png';
-   // 다운로드는 JS로 만든 가짜 클릭이 아니라 진짜 링크로 둔다.
-   // 인스타/X 인앱 브라우저에서는 가짜 클릭이 무시돼 저장이 안 됐다.
+   saveFile=new File([blob],fname,{type:'image/png'});
    const dl=document.getElementById('saveDlBtn');
-   dl.href=saveUrl; dl.download=fname;
-   // 공유창 없이 사진 저장만: 이미지를 길게 눌러 사진 앱에 저장하거나 다운로드한다.
-   document.getElementById('saveHint').textContent='이미지를 길게 눌러 저장하거나, 다운로드를 눌러주세요';
+   // 아이폰 등 파일 공유가 되는 환경: '사진 저장' 버튼으로 공유 시트를 열어
+   // '이미지 저장'으로 사진 앱에 바로 넣는다. 다운로드만으로는 사진 앱에 안 들어간다.
+   if(navigator.canShare&&navigator.canShare({files:[saveFile]})){
+     dl.removeAttribute('href'); dl.removeAttribute('download');
+     dl.textContent='사진 저장';
+     document.getElementById('saveHint').textContent='사진 저장을 눌러 ‘이미지 저장’을 선택하거나, 이미지를 길게 눌러 저장해 주세요';
+   }else{
+     dl.href=saveUrl; dl.download=fname;
+     dl.textContent='다운로드';
+     document.getElementById('saveHint').textContent='이미지를 길게 눌러 저장하거나, 다운로드를 눌러주세요';
+   }
    document.getElementById('saveOverlay').classList.add('show');
  },'image/png');
 };
@@ -549,8 +560,14 @@ document.getElementById('saveCloseBtn').onclick=()=>document.getElementById('sav
 document.getElementById('saveOverlay').addEventListener('click',e=>{
  if(e.target.id==='saveOverlay')e.target.classList.remove('show');
 });
-document.getElementById('saveDlBtn').addEventListener('click',()=>{
- toast('다운로드가 안 되면 이미지를 길게 눌러 저장해 주세요');
+document.getElementById('saveDlBtn').addEventListener('click',async e=>{
+ if(saveFile&&navigator.canShare&&navigator.canShare({files:[saveFile]})){
+   e.preventDefault();
+   try{await navigator.share({files:[saveFile]})}
+   catch(err){if(err&&err.name!=='AbortError')toast('저장이 안 되면 이미지를 길게 눌러 저장해 주세요')}
+ }else{
+   toast('다운로드가 안 되면 이미지를 길게 눌러 저장해 주세요');
+ }
 });
 // 종이비행기: 커틀리 체크리스트 링크 복사
 document.getElementById('copyBtn').onclick=async()=>{
@@ -572,9 +589,9 @@ document.getElementById('copyBtn').onclick=async()=>{
 };
 // 길게 눌러도 글씨 복사/선택이 되지 않게 차단. 저장 미리보기 이미지만
 // 길게 눌러 이미지로 저장하는 메뉴를 그대로 둔다.
-document.addEventListener('selectstart',e=>e.preventDefault());
+document.addEventListener('selectstart',e=>{if(e.target.id!=='saveImg')e.preventDefault()});
 document.addEventListener('contextmenu',e=>{if(e.target.id!=='saveImg')e.preventDefault()});
-document.addEventListener('dragstart',e=>e.preventDefault());
+document.addEventListener('dragstart',e=>{if(e.target.id!=='saveImg')e.preventDefault()});
 render();
 </script>
 <script>fetch('https://countapi.mileshilliard.com/api/v1/hit/bb-vip-checklist-20261222',{keepalive:true}).catch(()=>{});</script>
