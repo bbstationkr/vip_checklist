@@ -452,7 +452,7 @@ function drawSaveCanvas(){
  img(document.querySelector('.header-crown'));
  text(document.querySelector('.titlebox h1'),'VIP 체크리스트','#fff');
  text(document.getElementById('dateEl'),document.getElementById('dateEl').textContent,'#fff');
- document.querySelectorAll('.iconbtn').forEach(btn=>{const r=rect(btn);x.beginPath();x.arc(X(r)+W(r)/2,Y(r)+H(r)/2,r.width/2*sc,0,7);x.fillStyle='rgba(255,255,255,.16)';x.fill();x.strokeStyle='rgba(255,214,90,.45)';x.lineWidth=Math.max(1,sc);x.stroke();x.fillStyle=x.strokeStyle;for(let k=0;k<6;k++){const a=Math.PI/3*k-Math.PI/2;x.beginPath();x.arc(px+pr*Math.cos(a),py+pr*Math.sin(a),pr*0.30,0,7);x.fill()}});
+ document.querySelectorAll('.iconbtn').forEach(btn=>{const r=rect(btn);x.beginPath();x.arc(X(r)+W(r)/2,Y(r)+H(r)/2,r.width/2*sc,0,7);x.fillStyle='rgba(255,255,255,.16)';x.fill();x.strokeStyle='rgba(255,214,90,.45)';x.lineWidth=Math.max(1,sc);x.stroke()});
  document.querySelectorAll('.iconbtn img').forEach(img);
  img(document.querySelector('.logo'));
  // progress
