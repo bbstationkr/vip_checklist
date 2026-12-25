@@ -196,7 +196,7 @@ const WED=TUE.map((it,i)=> i===3 ? {...it,b:[["바로가기","http://www.genie.c
 const FRI=WED.map((it,i)=> i===0 ? {...it,b:[["선곡신청","https://forms.gle/T4Go6LE58ytWYnrx6"],...it.b]} : i===4 ? {...it,b:[["바로가기","https://u2l.ai/8ZObMu"]]} : it);
 const SAT26=WED.map((it,i)=> i===4 ? {...it,b:[["바로가기","https://u2l.ai/8ZObMu"]]} : it);
 const LISTS={"2026-12-19":SAT,"2026-12-20":SUN,"2026-12-21":MON,"2026-12-22":TUE,"2026-12-23":WED,"2026-12-24":WED,"2026-12-25":FRI,"2026-12-26":SAT26};
-const MENTS={"2026-12-19":"주말에도 숨스! 열스!","2026-12-20":"MRL 라디오 선곡신청 꼭 함께해요!","2026-12-21":"Merry Christmas, VIP!","2026-12-22":"Merry Christmas, VIP!","2026-12-23":"Merry Christmas, VIP!","2026-12-24":"Merry Christmas, VIP!","2026-12-25":"Merry Christmas, VIP!","2026-12-26":"후쿠오카 첫째날 5시 시작!"};
+const MENTS={"2026-12-19":"주말에도 숨스! 열스!","2026-12-20":"MRL 라디오 선곡신청 꼭 함께해요!","2026-12-21":"Merry Christmas, VIP!","2026-12-22":"Merry Christmas, VIP!","2026-12-23":"Merry Christmas, VIP!","2026-12-24":"Merry Christmas, VIP!","2026-12-25":"Merry Christmas, VIP!","2026-12-26":"후쿠오카 첫째날 공연 5시 시작!"};
 function kst(){return new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Seoul'}))}
 function fmt(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 let today=kst(), preview=false;
