@@ -313,7 +313,7 @@ function render(){
          }
          return;
        }
-       if(it.mrl){
+       if(it.mrl&&label!=='예시문구'){
          const now=kst();
          const live=now.getDay()===0 && now.getHours()>=9 && now.getHours()<14;
          if(!url||!live){e.preventDefault();toast('현재 생방송 시간이 아니에요');return}
